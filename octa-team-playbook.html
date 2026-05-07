@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCTA — Внутренний Playbook команды</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #7B35F5;
+  --purple-light: #9B5FF7;
+  --purple-glow: rgba(123,53,245,0.25);
+  --purple-faint: rgba(123,53,245,0.08);
+  --dark: #080810;
+  --dark2: #0E0E1A;
+  --dark3: #141424;
+  --dark4: #1C1C30;
+  --white: #F4F4FF;
+  --muted: #7A7A9A;
+  --danger: #FF4D4D;
+  --success: #4DFFA0;
+  --warn: #FFB84D;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background: var(--dark); color: var(--white); font-family: 'DM Sans', sans-serif; overflow-x: hidden; line-height: 1.6; }
+body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events:none; z-index:0; }
+.orb { position:fixed; border-radius:50%; filter:blur(80px); pointer-events:none; z-index:0; }
+.orb1 { width:400px; height:400px; background:rgba(123,53,245,0.12); top:-100px; right:-100px; }
+.orb2 { width:300px; height:300px; background:rgba(123,53,245,0.07); bottom:10%; left:-80px; }
+nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:16px 5vw; display:flex; justify-content:space-between; align-items:center; background:rgba(8,8,16,0.85); backdrop-filter:blur(20px); border-bottom:1px solid rgba(123,53,245,0.15); }
+.nav-logo { display:flex; align-items:center; gap:12px; }
+.logo-img { width:36px; height:36px; object-fit:contain; }
+.nav-brand { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; letter-spacing:3px; color:var(--white); }
+.nav-tag { font-size:10px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--purple-light); background:var(--purple-faint); border:1px solid rgba(123,53,245,0.3); padding:4px 12px; border-radius:2px; }
+.hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:120px 5vw 80px; position:relative; z-index:1; }
+.hero-eyebrow { display:flex; align-items:center; gap:12px; margin-bottom:32px; }
+.eyebrow-line { width:40px; height:1px; background:var(--purple); }
+.eyebrow-text { font-size:11px; font-weight:600; letter-spacing:4px; text-transform:uppercase; color:var(--purple-light); }
+.hero h1 { font-family:'Syne',sans-serif; font-size:clamp(44px,7vw,96px); font-weight:800; line-height:1; letter-spacing:-1px; margin-bottom:24px; }
+.hero h1 em { font-style:normal; color:transparent; -webkit-text-stroke:1px var(--purple-light); }
+.hero-desc { font-size:clamp(15px,1.8vw,18px); color:var(--muted); max-width:560px; line-height:1.75; margin-bottom:56px; }
+.hero-pills { display:flex; gap:12px; flex-wrap:wrap; }
+.pill { padding:8px 20px; border:1px solid rgba(123,53,245,0.3); background:var(--purple-faint); font-size:13px; font-weight:500; color:var(--purple-light); border-radius:100px; }
+section { padding:100px 5vw; position:relative; z-index:1; border-top:1px solid rgba(255,255,255,0.04); }
+.s-eye { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.s-dot { width:6px; height:6px; border-radius:50%; background:var(--purple); flex-shrink:0; }
+.s-label { font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--purple); }
+.s-title { font-family:'Syne',sans-serif; font-size:clamp(28px,4vw,52px); font-weight:800; line-height:1.05; margin-bottom:48px; letter-spacing:-0.5px; }
+.flow { display:flex; flex-direction:column; gap:0; }
+.flow-step { display:grid; grid-template-columns:80px 1fr; gap:0 32px; position:relative; }
+.flow-step:not(:last-child)::after { content:''; position:absolute; left:39px; top:72px; bottom:0; width:1px; background:linear-gradient(to bottom,var(--purple),transparent); }
+.flow-num-wrap { display:flex; flex-direction:column; align-items:center; padding-top:20px; }
+.flow-num { width:48px; height:48px; border-radius:50%; background:var(--purple-faint); border:1px solid rgba(123,53,245,0.4); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:18px; color:var(--purple-light); flex-shrink:0; }
+.flow-body { padding:20px 0 48px; }
+.flow-tag { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--purple); margin-bottom:8px; }
+.flow-title { font-family:'Syne',sans-serif; font-size:20px; font-weight:700; margin-bottom:12px; color:var(--white); }
+.flow-phrase { background:var(--dark3); border-left:2px solid var(--purple); padding:16px 20px; font-size:15px; line-height:1.7; color:var(--white); font-style:italic; margin-bottom:12px; border-radius:0 6px 6px 0; }
+.flow-note { font-size:13px; color:var(--muted); line-height:1.6; }
+.flow-note strong { color:var(--purple-light); }
+.pkgs { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+.pkg { background:var(--dark2); border:1px solid rgba(255,255,255,0.06); padding:40px; border-radius:4px; position:relative; overflow:hidden; transition:border-color 0.3s,transform 0.3s; }
+.pkg::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--dark4); transition:background 0.3s; }
+.pkg:hover { border-color:rgba(123,53,245,0.35); transform:translateY(-4px); }
+.pkg:hover::before { background:linear-gradient(90deg,var(--purple),var(--purple-light)); }
+.pkg.hot { background:var(--dark3); border-color:rgba(123,53,245,0.4); }
+.pkg.hot::before { background:linear-gradient(90deg,var(--purple),var(--purple-light)); }
+.pkg-badge { position:absolute; top:20px; right:20px; background:var(--purple); color:#fff; font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:4px 10px; border-radius:100px; }
+.pkg-name { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
+.pkg-sub { font-size:12px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-bottom:24px; }
+.pkg-price { font-family:'Syne',sans-serif; font-size:52px; font-weight:800; color:var(--purple-light); line-height:1; }
+.pkg-per { font-size:14px; color:var(--muted); margin-bottom:4px; }
+.pkg-margin { font-size:12px; color:var(--success); font-weight:600; margin-bottom:28px; }
+.pkg-div { height:1px; background:rgba(255,255,255,0.05); margin-bottom:24px; }
+.pkg-list { list-style:none; margin-bottom:24px; }
+.pkg-list li { display:flex; gap:10px; align-items:flex-start; padding:7px 0; font-size:14px; color:var(--muted); border-bottom:1px solid rgba(255,255,255,0.03); }
+.pkg-list li .ic { color:var(--purple-light); flex-shrink:0; font-size:15px; line-height:1.4; }
+.pkg-tip { background:var(--purple-faint); border:1px solid rgba(123,53,245,0.2); border-radius:4px; padding:14px 16px; font-size:12px; color:var(--purple-light); line-height:1.6; }
+.obj-list { display:flex; flex-direction:column; gap:0; }
+.obj { padding:36px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+.obj-q-row { display:flex; gap:12px; align-items:flex-start; margin-bottom:20px; }
+.obj-icon { width:32px; height:32px; border-radius:50%; background:rgba(255,77,77,0.1); border:1px solid rgba(255,77,77,0.25); display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; margin-top:2px; }
+.obj-q { font-size:16px; font-weight:600; color:var(--white); opacity:0.7; font-style:italic; line-height:1.5; }
+.obj-a-wrap { padding-left:44px; }
+.obj-a-label { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--success); margin-bottom:10px; }
+.obj-a { font-size:15px; color:var(--muted); line-height:1.75; }
+.obj-a strong { color:var(--white); }
+.obj-a em { color:var(--purple-light); font-style:italic; }
+.obj-script { margin-top:14px; background:var(--dark3); border-left:2px solid var(--success); padding:14px 18px; font-size:14px; line-height:1.7; color:var(--white); font-style:italic; border-radius:0 4px 4px 0; }
+.psych-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:2px; }
+.psych-card { background:var(--dark2); padding:32px 28px; position:relative; overflow:hidden; transition:background 0.25s; }
+.psych-card:hover { background:var(--dark3); }
+.psych-num { font-family:'Syne',sans-serif; font-size:48px; font-weight:800; color:rgba(123,53,245,0.15); line-height:1; margin-bottom:12px; }
+.psych-card h3 { font-size:15px; font-weight:700; margin-bottom:10px; color:var(--white); }
+.psych-card p { font-size:13px; color:var(--muted); line-height:1.65; }
+.psych-card .highlight { color:var(--purple-light); font-weight:600; }
+.cmp { width:100%; border-collapse:collapse; }
+.cmp th { text-align:left; padding:14px 20px; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); background:var(--dark2); font-weight:600; }
+.cmp td { padding:14px 20px; font-size:14px; border-bottom:1px solid rgba(255,255,255,0.04); vertical-align:middle; }
+.cmp tr:hover td { background:rgba(123,53,245,0.03); }
+.bad { color:var(--danger); }
+.good { color:var(--success); }
+.brands-wrap { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+@media(max-width:700px) { .brands-wrap { grid-template-columns:repeat(2,1fr); } }
+.brand-item { background:var(--dark2); border:1px solid rgba(255,255,255,0.03); padding:18px 22px; display:flex; align-items:center; gap:14px; transition:background 0.2s; }
+.brand-item:hover { background:var(--dark3); }
+.b-tier { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.ta { background:var(--purple); box-shadow:0 0 8px var(--purple); }
+.tb { background:var(--warn); }
+.tc { background:var(--muted); }
+.b-name { font-size:14px; font-weight:600; }
+.b-cat { font-size:11px; color:var(--muted); }
+.dodont { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media(max-width:700px) { .dodont { grid-template-columns:1fr; } }
+.do-box,.dont-box { background:var(--dark2); border-radius:4px; overflow:hidden; }
+.do-head,.dont-head { padding:14px 24px; font-family:'Syne',sans-serif; font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+.do-head { background:rgba(77,255,160,0.08); color:var(--success); }
+.dont-head { background:rgba(255,77,77,0.08); color:var(--danger); }
+.do-list,.dont-list { list-style:none; padding:20px 24px; }
+.do-list li,.dont-list li { padding:8px 0; font-size:14px; color:var(--muted); border-bottom:1px solid rgba(255,255,255,0.03); display:flex; gap:10px; align-items:flex-start; line-height:1.5; }
+.do-list li::before { content:'✓'; color:var(--success); flex-shrink:0; }
+.dont-list li::before { content:'✗'; color:var(--danger); flex-shrink:0; }
+.upsell-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+.upsell-item { background:var(--dark2); padding:28px; border:1px solid rgba(255,255,255,0.05); border-radius:4px; transition:border-color 0.25s; }
+.upsell-item:hover { border-color:rgba(123,53,245,0.3); }
+.upsell-item h4 { font-size:15px; font-weight:700; margin-bottom:8px; color:var(--white); }
+.upsell-item p { font-size:13px; color:var(--muted); line-height:1.6; margin-bottom:12px; }
+.upsell-price { font-size:13px; font-weight:700; color:var(--purple-light); }
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease,transform 0.6s ease; }
+.reveal.on { opacity:1; transform:none; }
+footer { padding:60px 5vw; border-top:1px solid rgba(255,255,255,0.05); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; position:relative; z-index:1; }
+.ft-brand { display:flex; align-items:center; gap:12px; }
+.ft-name { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; letter-spacing:4px; color:var(--purple-light); }
+.ft-note { font-size:12px; color:var(--muted); max-width:400px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<nav>
+  <div class="nav-logo">
+    <img class="logo-img" src="data:image/png;base64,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" alt="OCTA Logo">
+    <span class="nav-brand">OCTA</span>
+  </div>
+  <div class="nav-tag">Внутренний Playbook · 2026</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Команда OCTA · Руководство по продажам</div></div>
+  <h1>Как<br>продавать<br><em>правильно</em></h1>
+  <p class="hero-desc">Этот документ — ваш боевой инструмент. Скрипты переговоров, работа с возражениями, структура пакетов и психология цены. Изучите перед каждой встречей.</p>
+  <div class="hero-pills">
+    <div class="pill">📋 Скрипты встреч</div>
+    <div class="pill">💬 Работа с возражениями</div>
+    <div class="pill">💰 Психология цены</div>
+    <div class="pill">🎯 17 брендов</div>
+    <div class="pill">📦 3 пакета</div>
+  </div>
+</div>
+
+<section class="reveal">
+  <div class="s-eye"><div class="s-dot"></div><div class="s-label">Главный аргумент</div></div>
+  <div class="s-title">Что мы продаём<br>на самом деле</div>
+  <div class="psych-grid">
+    <div class="psych-card"><div class="psych-num">01</div><h3>Не контент — время</h3><p>Мы продаём <span class="highlight">скорость</span>. Первый ролик через 48–72 часа. Пока конкурент ищет режиссёра — наш клиент уже запускает кампанию.</p></div>
+    <div class="psych-card"><div class="psych-num">02</div><h3>Не видео — экономию</h3><p>Традиционный ролик = съёмочная группа, оборудование, локация, еда, монтаж. Мы убираем <span class="highlight">80% операционных расходов</span>.</p></div>
+    <div class="psych-card"><div class="psych-num">03</div><h3>Не продукт — результат</h3><p>Клиенту не нужен ролик. Ему нужны <span class="highlight">продажи, охваты, узнаваемость</span>. Всегда говорите на языке результата.</p></div>
+    <div class="psych-card"><div class="psych-num">04</div><h3>Не цена — ценность</h3><p>$1,400 это много или мало? Зависит от контекста. Это <span class="highlight">$280 за готовый ролик</span> — звучит иначе. Управляйте контекстом.</p></div>
+    <div class="psych-card"><div class="psych-num">05</div><h3>Не разовая услуга</h3><p>Мы продаём подписку. Цель — <span class="highlight">долгосрочный контракт 6–12 месяцев</span>. Так выгодно клиенту и нам.</p></div>
+    <div class="psych-card"><div class="psych-num">06</div><h3>Не исполнитель</h3><p>Мы — <span class="highlight">партнёр по контент-стратегии</span>. Позиционируйте себя как эксперт, а не подрядчик. Это меняет динамику переговоров.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="s-eye"><div class="s-dot"></div><div class="s-label">Аргумент в переговорах</div></div>
+  <div class="s-title">AI vs Традиционный<br>продакшн</div>
+  <table class="cmp">
+    <thead><tr><th>Параметр</th><th>Традиционная съёмка</th><th>OCTA AI-контент</th></tr></thead>
+    <tbody>
+      <tr><td>30-сек рекламный ролик</td><td class="bad">$3,000–5,000+</td><td class="good">$280–600</td></tr>
+      <tr><td>Срок производства</td><td class="bad">2–4 недели</td><td class="good">3–5 дней</td></tr>
+      <tr><td>Аренда оборудования</td><td class="bad">$500–2,000</td><td class="good">Включено</td></tr>
+      <tr><td>Подготовка продукта / еды</td><td class="bad">Нужна</td><td class="good">Не нужна</td></tr>
+      <tr><td>Правки после сдачи</td><td class="bad">$200–500 каждая</td><td class="good">Включены в пакет</td></tr>
+      <tr><td>Разные форматы (9:16, 1:1, 16:9)</td><td class="bad">Пересъёмка / доплата</td><td class="good">Входит в стоимость</td></tr>
+      <tr><td>Любые локации / страны</td><td class="bad">Ограничены бюджетом</td><td class="good">Неограниченно</td></tr>
+      <tr><td>Съёмочная команда</td><td class="bad">10–20 человек</td><td class="good">Не нужна</td></tr>
+      <tr><td>A/B вариации креативов</td><td class="bad">Отдельная оплата</td><td class="good">В пакете</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:16px;padding:20px 24px;background:var(--purple-faint);border:1px solid rgba(123,53,245,0.2);border-radius:4px;">
+    <p style="font-size:14px;color:var(--purple-light);line-height:1.7;">💡 <strong style="color:var(--white);">Как использовать на встрече:</strong> Не показывайте сразу. Сначала спросите — сколько они тратят на съёмку. Пусть сами назовут цифру. Потом раскройте таблицу — контраст будет в 10× сильнее.</p>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="s-eye"><div class="s-dot"></div><div class="s-label">Структура переговоров</div></div>
+  <div class="s-title">Скрипт встречи<br>от А до Я</div>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-num-wrap"><div class="flow-num">1</div></div>
+      <div class="flow-body">
+        <div class="flow-tag">Первые 2 минуты · Установление контакта</div>
+        <div class="flow-title">Не продавайте сразу — слушайте</div>
+        <div class="flow-phrase">«Расскажите, как вы сейчас производите контент для соцсетей? Что работает, что нет?»</div>
+        <div class="flow-note">Дайте клиенту говорить 3–5 минут. Слушайте внимательно — он сам скажет вам, что болит. Запишите ключевые слова: "долго", "дорого", "не успеваем". Они вернутся в вашей презентации.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num-wrap"><div class="flow-num">2</div></div>
+      <div class="flow-body">
+        <div class="flow-tag">Минута 5–8 · Выявление боли</div>
+        <div class="flow-title">Углубляйте проблему</div>
+        <div class="flow-phrase">«А сколько времени занимает от идеи до выхода ролика? Сколько раз в месяц вы не успели выйти в срок?»</div>
+        <div class="flow-note"><strong>Задайте три "болевых" вопроса:</strong> 1. Сколько стоит один ролик? 2. Сколько дней от идеи до контента? 3. Бывало ли что откладывали запуск из-за съёмки? Каждый ответ — это ваш аргумент позже.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num-wrap"><div class="flow-num">3</div></div>
+      <div class="flow-body">
+        <div class="flow-tag">Минута 8–15 · Демонстрация</div>
+        <div class="flow-title">Показывайте — не рассказывайте</div>
+        <div class="flow-phrase">«Позвольте покажу что мы сделали для [похожий бренд]. Это заняло 3 дня и не потребовало ни одного съёмочного дня.»</div>
+        <div class="flow-note"><strong>Правило демо:</strong> Всегда показывайте кейс из той же индустрии. Нет кейса? Сделайте демо-ролик с их продуктом заранее. <strong>Молчите 10 секунд после показа.</strong></div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num-wrap"><div class="flow-num">4</div></div>
+      <div class="flow-body">
+        <div class="flow-tag">Минута 15–20 · Пакеты</div>
+        <div class="flow-title">Начинайте сверху — всегда</div>
+        <div class="flow-phrase">«У нас три формата. Самый полный — Brand Partner: 10 видео, 20 статичных, приоритетный срок и персональный менеджер. $2,800 в месяц.»</div>
+        <div class="flow-note">Назовите Brand Partner и сделайте паузу. Не торопитесь переходить ниже. Если говорит "дорого" — только тогда переходите к Pro. Это эффект якоря: $1,400 после $2,800 звучит как выгода.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num-wrap"><div class="flow-num">5</div></div>
+      <div class="flow-body">
+        <div class="flow-tag">Минута 20–25 · Работа с ценой</div>
+        <div class="flow-title">Считайте вместе — не защищайтесь</div>
+        <div class="flow-phrase">«Давайте посчитаем. Вы сказали, что один ролик стоит $1,500. В Pro-пакете 5 роликов — это $280 за штуку. Мы берём $1,400 за всё.»</div>
+        <div class="flow-note">Считайте вслух, на бумаге или телефоне. Это создаёт ощущение прозрачности и доверия. <strong>Никогда не говорите "дёшево" — говорите "это выгода в X раз".</strong></div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num-wrap"><div class="flow-num">6</div></div>
+      <div class="flow-body">
+        <div class="flow-tag">Закрытие · Следующий шаг</div>
+        <div class="flow-title">Всегда фиксируйте конкретный шаг</div>
+        <div class="flow-phrase">«Давайте сделаем пилотный месяц по Starter. Вы увидите качество — и дальше решим. Я пришлю договор сегодня до вечера.»</div>
+        <div class="flow-note"><strong>Никогда не уходите без следующего шага.</strong> "Мы подумаем" — это нет. Спросите: "Что именно нужно обдумать? Давайте я подготовлю ответ прямо сейчас."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="s-eye"><div class="s-dot"></div><div class="s-label">Продуктовая линейка</div></div>
+  <div class="s-title">Три пакета OCTA</div>
+  <div class="pkgs">
+    <div class="pkg">
+      <div class="pkg-name">Starter</div>
+      <div class="pkg-sub">Вход без риска</div>
+      <div class="pkg-price">$600</div>
+      <div class="pkg-per">/ мес</div>
+      <div class="pkg-margin">↑ Ваша маржа: ~$430–460</div>
+      <div class="pkg-div"></div>
+      <ul class="pkg-list">
+        <li><span class="ic">✦</span> 3 видеоролика (15–30 сек)</li>
+        <li><span class="ic">✦</span> 5 статичных баннеров / каруселей</li>
+        <li><span class="ic">✦</span> До 2 правок на единицу</li>
+        <li><span class="ic">✦</span> Форматы: 9:16 + 1:1</li>
+        <li><span class="ic">✦</span> Срок: 5–7 рабочих дней</li>
+      </ul>
+      <div class="pkg-tip">Кому: рестораны, малый бизнес, первый контакт с крупным брендом. Используйте как «нога в двери».</div>
+    </div>
+    <div class="pkg hot">
+      <div class="pkg-badge">Топ пакет</div>
+      <div class="pkg-name">Pro</div>
+      <div class="pkg-sub">Полный контент-план</div>
+      <div class="pkg-price">$1,400</div>
+      <div class="pkg-per">/ мес</div>
+      <div class="pkg-margin">↑ Ваша маржа: ~$950–1,050</div>
+      <div class="pkg-div"></div>
+      <ul class="pkg-list">
+        <li><span class="ic">✦</span> 5 видеороликов (15–45 сек)</li>
+        <li><span class="ic">✦</span> 10 статичных / каруселей</li>
+        <li><span class="ic">✦</span> 1 длинный ролик (60 сек)</li>
+        <li><span class="ic">✦</span> До 3 правок на единицу</li>
+        <li><span class="ic">✦</span> Все форматы: 9:16, 1:1, 16:9</li>
+        <li><span class="ic">✦</span> VFX и анимации включены</li>
+        <li><span class="ic">✦</span> Контент-календарь на месяц</li>
+        <li><span class="ic">✦</span> Срок: 7–10 рабочих дней</li>
+      </ul>
+      <div class="pkg-tip">Кому: Korzinka, World Class, рестораны среднего и высокого уровня, недвижимость.</div>
+    </div>
+    <div class="pkg">
+      <div class="pkg-name">Brand Partner</div>
+      <div class="pkg-sub">Для топ-брендов</div>
+      <div class="pkg-price">$2,800</div>
+      <div class="pkg-per">/ мес</div>
+      <div class="pkg-margin">↑ Ваша маржа: ~$1,900–2,100</div>
+      <div class="pkg-div"></div>
+      <ul class="pkg-list">
+        <li><span class="ic">✦</span> 10 видеороликов</li>
+        <li><span class="ic">✦</span> 20 статичных / каруселей</li>
+        <li><span class="ic">✦</span> Видео для OOH / наружной рекламы</li>
+        <li><span class="ic">✦</span> Безлимитные правки</li>
+        <li><span class="ic">✦</span> Все форматы + адаптации</li>
+        <li><span class="ic">✦</span> Приоритетный срок: 48–72 ч</li>
+        <li><span class="ic">✦</span> Персональный менеджер</li>
+        <li><span class="ic">✦</span> Контент-стратегия в подарок</li>
+      </ul>
+      <div class="pkg-tip">Кому: BMW, Mercedes, Porsche, BYD, Uzum, Yandex. Начинайте переговоры именно с этого пакета.</div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="s-eye"><div class="s-dot"></div><div class="s-label">Работа с возражениями</div></div>
+  <div class="s-title">10 ситуаций<br>и что говорить</div>
+  <div class="obj-list">
+    <div class="obj">
+      <div class="obj-q-row"><div class="obj-icon">💬</div><div class="obj-q">«Это выглядит ненастоящим, мы хотим реальную съёмку»</div></div>
+      <div class="obj-a-wrap"><div class="obj-a-label">Ваш ответ</div><div class="obj-a">Покупатель в Instagram <strong>не читает copyright</strong>. Он видит красивый ролик — и хочет купить. Именно так работают топ-бренды в США и Европе.</div>
+      <div class="obj-script">«Вы правы, важна реакция покупателя. Посмотрите на эту реакцию под похожим роликом — 40K просмотров, 800 комментариев. Люди покупали. Это и есть результат.»</div></div>
+    </div>
+    <div class="obj">
+      <div class="obj-q-row"><div class="obj-icon">💬</div><div class="obj-q">«Дорого. У нас нет такого бюджета»</div></div>
+      <div class="obj-a-wrap"><div class="obj-a-label">Ваш ответ</div><div class="obj-a">Не снижайте цену — <strong>уменьшайте объём</strong> и переходите к Starter. Считайте вслух: сколько клиент тратит на SMM-менеджера? На одну фотосессию?</div>
+      <div class="obj-script">«А сколько у вас уходит на контент сейчас — SMM-специалист, фотограф, монтажёр? Если $600+ — Starter покрывает всё это и даёт больше.»</div></div>
+    </div>
+    <div class="obj">
+      <div class="obj-q-row"><div class="obj-icon">💬</div><div class="obj-q">«Нам нужен живой человек / наш реальный продукт»</div></div>
+      <div class="obj-a-wrap"><div class="obj-a-label">Ваш ответ</div><div class="obj-a">Это решаемо. Реальный продукт на фото — мы интегрируем в AI-окружение. Бренд-амбассадор — используем как референс.</div>
+      <div class="obj-script">«Пришлите фото вашего продукта на белом фоне — и мы покажем как он выглядит в любой сцене. Без съёмки.»</div></div>
+    </div>
+    <div class="obj">
+      <div class="obj-q-row"><div class="obj-icon">💬</div><div class="obj-q">«Мы подумаем, позвоним»</div></div>
+      <div class="obj-a-wrap"><div class="obj-a-label">Ваш ответ</div><div class="obj-a"><strong>Никогда не уходите без следующего шага.</strong> "Позвоним" — это вежливый отказ. Создайте конкретный повод вернуться.</div>
+      <div class="obj-script">«Я подготовлю один демо-ролик специально под ваш продукт — чтобы вы показали команде конкретный пример. Когда удобно созвониться?»</div></div>
+    </div>
+    <div class="obj">
+      <div class="obj-q-row"><div class="obj-icon">💬</div><div class="obj-q">«В Казахстане берут $5,000 — почему так дёшево, значит хуже?»</div></div>
+      <div class="obj-a-wrap"><div class="obj-a-label">Ваш ответ</div><div class="obj-a">Это не дешевле — это <strong>технологически другой процесс</strong>. Как Tesla стоит меньше в обслуживании — не потому что хуже, а потому что другая технология.</div>
+      <div class="obj-script">«$5,000 в Казахстане — это 15 человек, 2 недели, аренда студии. Мы убрали операционные расходы технологией. Качество на экране — то же.»</div></div>
+    </div>
+    <div class="obj">
+      <div class="obj-q-row"><div class="obj-icon">💬</div><div class="obj-q">«У нас уже есть подрядчик по контенту»</div></div>
+      <div class="obj-a-wrap"><div class="obj-a-label">Ваш ответ</div><div class="obj-a">Не конкурируйте — <strong>дополняйте</strong>. Предложите OCTA для срочных задач, тестов, сезонных кампаний.</div>
+      <div class="obj-script">«Отлично. Когда нужно 5 роликов за 3 дня к запуску акции — ваш подрядчик успеет? Мы — да.»</div></div>
+    </div>
+    <div class="obj">
+      <div class="obj-q-row"><div class="obj-icon">💬</div><div class="obj-q">«Нужно согласовать с руководством»</div></div>
+      <div class="obj-a-wrap"><div class="obj-a-label">Ваш ответ</div><div class="obj-a">Помогите им продать идею внутри. Дайте материалы для внутренней презентации.</div>
+      <div class="obj-script">«Подготовлю резюме на одну страницу с цифрами — чтобы легче донести до руководства. И готов провести короткую встречу с вашей командой.»</div></div>
+    </div>
+    <div class="obj">
+      <div class="obj-q-row"><div class="obj-icon">💬</div><div class="obj-q">«Дайте скидку 30–40%»</div></div>
+      <div class="obj-a-wrap"><div class="obj-a-label">Ваш ответ</div><div class="obj-a"><strong>Никогда не давайте просто скидку</strong> — это обесценивает продукт. Вместо скидки — бонус или уменьшение объёма пакета.</div>
+      <div class="obj-script">«Скидки мы не делаем — это честно к другим клиентам. Могу предложить: первый месяц по Starter с правом перейти в Pro без переплаты.»</div></div>
+    </div>
+    <div class="obj">
+      <div class="obj-q-row"><div class="obj-icon">💬</div><div class="obj-q">«Покажите портфолио»</div></div>
+      <div class="obj-a-wrap"><div class="obj-a-label">Ваш ответ</div><div class="obj-a">Лучшее портфолио — <strong>демо с их продуктом</strong>. Если есть возможность — сделайте это до встречи.</div>
+      <div class="obj-script">«Я уже сделал небольшой ролик с вашим продуктом — чтобы показать как это выглядело бы для вашего бренда. Смотрите.» [Показывайте]</div></div>
+    </div>
+    <div class="obj">
+      <div class="obj-q-row"><div class="obj-icon">💬</div><div class="obj-q">«AI-контент — это тренд, это пройдёт»</div></div>
+      <div class="obj-a-wrap"><div class="obj-a-label">Ваш ответ</div><div class="obj-a">Не спорьте о трендах — переводите в прагматику. <strong>Пока это тренд — конкуренты уже это используют.</strong></div>
+      <div class="obj-script">«Прямо сейчас [конкурент A] и [конкурент Б] уже публикуют AI-контент и получают охваты. Пока ждёте — они занимают ваше место в ленте.»</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="s-eye"><div class="s-dot"></div><div class="s-label">Ценообразование</div></div>
+  <div class="s-title">Психология цены:<br>7 приёмов</div>
+  <div class="psych-grid">
+    <div class="psych-card"><div class="psych-num">01</div><h3>Якорь сверху</h3><p>Всегда называйте Brand Partner первым. После $2,800 — Pro за $1,400 звучит как скидка 50%.</p></div>
+    <div class="psych-card"><div class="psych-num">02</div><h3>Цена за единицу</h3><p>$1,400 — много. <span class="highlight">«$280 за готовый ролик»</span> — разумно. Всегда дробите.</p></div>
+    <div class="psych-card"><div class="psych-num">03</div><h3>Сравнение с рынком</h3><p>«В Казахстане 30-сек ролик — $5,000. Мы делаем 5 роликов за меньше». Якорь рынка — не оспаривается.</p></div>
+    <div class="psych-card"><div class="psych-num">04</div><h3>Скидка ≠ цена</h3><p>Давите на скидку? Меньший пакет, бонус или первый месяц по Starter. <span class="highlight">Цену не снижайте.</span></p></div>
+    <div class="psych-card"><div class="psych-num">05</div><h3>Годовой контракт</h3><p>–15% при оплате за 3 месяца вперёд. Фиксирует клиента, улучшает cash flow.</p></div>
+    <div class="psych-card"><div class="psych-num">06</div><h3>Пилот для крупных</h3><p>BMW, Uzum — первый месяц по Starter. Убедятся в качестве — сами попросят Brand Partner.</p></div>
+    <div class="psych-card"><div class="psych-num">07</div><h3>Считайте вслух</h3><p>Ручка или телефон — считайте при клиенте. «Итого у вас $3,500, у нас $1,400». Прозрачность = доверие.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="s-eye"><div class="s-dot"></div><div class="s-label">Правила команды</div></div>
+  <div class="s-title">Что делать<br>и что нельзя</div>
+  <div class="dodont">
+    <div class="do-box">
+      <div class="do-head">✓ Делайте всегда</div>
+      <ul class="do-list">
+        <li>Готовьте демо-ролик с продуктом клиента до встречи</li>
+        <li>Начинайте с Brand Partner — всегда</li>
+        <li>Молчите 10 секунд после показа демо</li>
+        <li>Считайте экономию вслух при клиенте</li>
+        <li>Фиксируйте конкретный следующий шаг</li>
+        <li>Говорите на языке результатов: охваты, продажи</li>
+        <li>Предлагайте пилотный месяц нерешительным</li>
+        <li>Показывайте кейс из той же индустрии</li>
+      </ul>
+    </div>
+    <div class="dont-box">
+      <div class="dont-head">✗ Никогда не делайте</div>
+      <ul class="dont-list">
+        <li>Не давайте скидку просто так</li>
+        <li>Не говорите "дёшево" — только "выгодно"</li>
+        <li>Не оправдывайтесь за AI — это преимущество</li>
+        <li>Не уходите без договорённости о следующем шаге</li>
+        <li>Не отправляйте прайс без личной встречи</li>
+        <li>Не начинайте со Starter — только если сам просит</li>
+        <li>Не конкурируйте с фотографами — вы другая категория</li>
+        <li>Не показывайте растерянность если жёстко торгуются</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="s-eye"><div class="s-dot"></div><div class="s-label">Целевые клиенты</div></div>
+  <div class="s-title">17 брендов —<br>приоритет и тактика</div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:24px;">
+    <div style="display:flex;align-items:center;gap:8px;"><div class="b-tier ta"></div><span style="font-size:13px;color:var(--muted);">Tier A — стартовать первыми</span></div>
+    <div style="display:flex;align-items:center;gap:8px;"><div class="b-tier tb"></div><span style="font-size:13px;color:var(--muted);">Tier B — второй заход</span></div>
+    <div style="display:flex;align-items:center;gap:8px;"><div class="b-tier tc"></div><span style="font-size:13px;color:var(--muted);">Tier C — нишевые</span></div>
+  </div>
+  <div class="brands-wrap">
+    <div class="brand-item"><div class="b-tier ta"></div><div><div class="b-name">Uzum</div><div class="b-cat">E-commerce · Brand Partner</div></div></div>
+    <div class="brand-item"><div class="b-tier ta"></div><div><div class="b-name">Yandex</div><div class="b-cat">Tech · Brand Partner</div></div></div>
+    <div class="brand-item"><div class="b-tier ta"></div><div><div class="b-name">BMW</div><div class="b-cat">Авто · Brand Partner</div></div></div>
+    <div class="brand-item"><div class="b-tier ta"></div><div><div class="b-name">Mercedes</div><div class="b-cat">Авто · Brand Partner</div></div></div>
+    <div class="brand-item"><div class="b-tier ta"></div><div><div class="b-name">Porsche</div><div class="b-cat">Авто · Brand Partner</div></div></div>
+    <div class="brand-item"><div class="b-tier ta"></div><div><div class="b-name">BYD</div><div class="b-cat">Авто · Brand Partner</div></div></div>
+    <div class="brand-item"><div class="b-tier ta"></div><div><div class="b-name">Korzinka</div><div class="b-cat">Ритейл · Pro / Brand Partner</div></div></div>
+    <div class="brand-item"><div class="b-tier ta"></div><div><div class="b-name">World Class</div><div class="b-cat">Фитнес · Pro</div></div></div>
+    <div class="brand-item"><div class="b-tier tb"></div><div><div class="b-name">Havas</div><div class="b-cat">Агентство · B2B оптом</div></div></div>
+    <div class="brand-item"><div class="b-tier tb"></div><div><div class="b-name">Murad Buildings</div><div class="b-cat">Недвижимость · Pro</div></div></div>
+    <div class="brand-item"><div class="b-tier tb"></div><div><div class="b-name">Novikov</div><div class="b-cat">Ресторан · Pro</div></div></div>
+    <div class="brand-item"><div class="b-tier tb"></div><div><div class="b-name">Горыныч</div><div class="b-cat">Ресторан · Pro</div></div></div>
+    <div class="brand-item"><div class="b-tier tc"></div><div><div class="b-name">Pro Hinkali</div><div class="b-cat">Ресторан · Starter</div></div></div>
+    <div class="brand-item"><div class="b-tier tc"></div><div><div class="b-name">12</div><div class="b-cat">Бар · Starter</div></div></div>
+    <div class="brand-item"><div class="b-tier tc"></div><div><div class="b-name">Embar</div><div class="b-cat">Заведение · Starter</div></div></div>
+    <div class="brand-item"><div class="b-tier tc"></div><div><div class="b-name">Kaif</div><div class="b-cat">Заведение · Starter</div></div></div>
+    <div class="brand-item"><div class="b-tier tc"></div><div><div class="b-name">Erows</div><div class="b-cat">Заведение · Starter</div></div></div>
+  </div>
+  <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div style="background:var(--dark2);padding:28px;border-left:2px solid var(--purple);border-radius:0 4px 4px 0;">
+      <h4 style="font-size:15px;margin-bottom:12px;color:var(--white);">🚗 Тактика для авто (BMW, Mercedes, Porsche, BYD)</h4>
+      <p style="font-size:13px;color:var(--muted);line-height:1.7;">Сделайте демо-ролик с конкретной моделью авто ДО встречи. Заход через маркетинг-директора дилера. Предлагайте Brand Partner или пилот Starter.</p>
+    </div>
+    <div style="background:var(--dark2);padding:28px;border-left:2px solid var(--purple);border-radius:0 4px 4px 0;">
+      <h4 style="font-size:15px;margin-bottom:12px;color:var(--white);">🏢 Тактика для Havas (B2B)</h4>
+      <p style="font-size:13px;color:var(--muted);line-height:1.7;">Зайти как B2B-поставщик — они перепродают ваш контент своим клиентам. Скидка 20–25% при объёме от 3 брендов. Один клиент даёт доступ к 10+.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="s-eye"><div class="s-dot"></div><div class="s-label">Допродажи</div></div>
+  <div class="s-title">Что ещё продавать<br>существующим клиентам</div>
+  <div class="upsell-grid">
+    <div class="upsell-item"><h4>🎙 Озвучка + субтитры</h4><p>AI-войсовер на узбекском, русском, английском. Субтитры для Reels и TikTok.</p><div class="upsell-price">+$50–150 к пакету</div></div>
+    <div class="upsell-item"><h4>🌐 Локализация</h4><p>Один ролик → 3 языка без пересъёмки.</p><div class="upsell-price">+$80–200 к пакету</div></div>
+    <div class="upsell-item"><h4>📱 Дополнительные форматы</h4><p>OOH (4:3), YouTube pre-roll, Stories. Каждый формат отдельно.</p><div class="upsell-price">+$30–80 за формат</div></div>
+    <div class="upsell-item"><h4>⚡ Срочное производство</h4><p>Ролик за 24 часа при запуске акции или форс-мажоре.</p><div class="upsell-price">+40% наценка</div></div>
+    <div class="upsell-item"><h4>📊 Контент-стратегия</h4><p>Разработка SMM-стратегии на квартал.</p><div class="upsell-price">$300–600 отдельно</div></div>
+    <div class="upsell-item"><h4>🤝 Реферальная программа</h4><p>Клиент привёл клиента — месяц бонусного контента.</p><div class="upsell-price">Месяц контента бесплатно</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-brand">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKUAAAClCAYAAAA9Kz3aAAAACXBIWXMAAAsSAAALEgHS3X78AAAPsUlEQVR4nO2dP3LbyBLGP6lezk0Qmz6BtfFDFekTmHsCwydYOUeVoVrkS51goRNYPoHJKuQmT2AyXSTmCfSCafDRtCjizzczDRC/Kie22QSBDzM93T09V09PT9BCGha/AbgFMAPw5uifvwB4jPMgc31dXUbuaSR/ju/pEkCm7Z5eaRFlGhYRgDmA0Zn/ugYQxXmwsn5RHScNixmADOfv6RbATMs9VSHKNCwSAJ9qfGQHYKrlJmpEXvJ/an7sjzgPHi1cTi28i1Le5s8NProDMI7z4Af5kjpPGhZTAF8bfHQH4CbOgw31gmpy7fPLxd/JGn581OKzfSdr+DkV99SrKGEWNOf8nZd4J6PCgCCu0KsWJiZpWNyQLqcRvkUZEWzMCTZ6wUH0oi0zgo3G+BYl4418I079QLXoRRWmBBuN8S1Kxg0EgLmMEheLuDHvfV8HA9+iZDECZ9rqMonvC2DhW5Rroq1PaViMifY6g7gvE6JJr/Ff36JckO1lZHvqEbclIZtdkO3Vwrco2SvnyQWGiG7RLgR0zM53VserKCVz8EA2m5HtqUXcFbYv7d039z1SAuYm7Ij2XqVh4f3GOoIVAipZa6gY8i5KyV2zp/Gk7yEicVPekc2qeJm9ixIA4jxIYMqnWIzQoxDJCdgv8pc4DxZkm41QIUqB/Zb+6TuHawsJAR0X7LZhByWjJKBIlLLiW5LN9i4vLm4J+3fNfZerHaJGlAL7bZ1IvWafuAV3cbOFspdXlSilkvyebFbVDW+DhIDqVOhXIdFWKK1KlEICfogoIdrzSUa2t9QQAjpGnSjlrU3IZm+7HiKSEBAzvw0ojVCoEyUAxHkwBz9E1PVpPCPbe9ASAjpGpSiFiGzvfVfz4pKhoua3oSgEdIxaUcpbzA4RJWR71rFUBTTXtrg5RK0ohYhsb9LBrRMJyCEgyaCpRbUoJaB7Rzbbmby4ZKT+JJtVO22XqBalMAc5RIQOPBiBvThb+q6VrIJ6UYrvwxaR+q0Tkolih4A68TKqFyUASICXuZ8H0B8iYl/ffVd6L/3n+C/E35rBLDJu8H8new2zd8NX8v4WzfrjnOJdGhZTjbE6QpeLY3bwFHmQMFwEs5e8/E1bmM1pz7Z2/KnBVY3WcQ8Abl2HFdKwyMDd27yO80BVeZu4FStwV9wfJSHhDFmkzXHeBfmlteN++pa38zOq3Yz3ADYecsoJuIsejd01EvBDQM4EmYbFbzJ4fEM1n/gNgMXhc7h6enpq2suwZAszajpZ1TXoZXkONS0FW7Twe4m3rlwUeTZNS+v2PUevCUWjrwB8TsNi4ajS20ZePCHaa0NCtudki0MaFtM0LDYwg0XTUX5fn3D113//TcAdee5huUav5ch+itc+q6+7+JvE/83ADV29vQa/7dufMP6mtZiYrNjYefGMbK8ylvLbd7YEKX7jHMB38GOp0TW4G5BKRgD+TsNiY7Eyx8bWiSnZZlVsVAFZWdzIiL4BP/1ZMr7667//umh6voRZ9m+YRi2EiLZxHoyJ9s4iU+B3stkP7IpyeWHnsDOIHbJzldGZAPiehgW7GKIP3TXYIxq1y0UaFuM0LB5hogK2BQkAP1ynGT/B+JsRw1jXu2to7nIhfmMCM4qzr/ElNtcwJ3m5ZATgnzQsVgwfzlJ3DVfBZvb3ULY4yKCxAn/nZBUW1wB8lTK9AfA1DYuMULHDnnLf2465WupykbQxIPHGBUxoirnwqkNWZnRWcOMvnKJcLTYu05ebyQxPLOM8mBLt7RH3YANuOvGuaUW5DAoJ/PdMf4jzICp9ygjcBUNdRjBTxaqFv9n0c6ew2V0jgZIuF+I3ruBfkGvIjLevEpLpagHuzWrKEiafXqv+TwK6zPjZFuZYOFp2SksISF64OfxN04esYfLeP4CDKiERwBjuFz7PMQHwTfzNOivhBPq3TmRke7W6XKRhcSOuzmfoEOQdDgQJnDgw1GGgtAo7GF8zqfKfLVURUQ7R9FkFdFB443uaLvkCMxtujv/h2ThlnAcLKX79AL++JiD+pqQsq/h4Cwvfn5BsZSQ7eyoK8hZmYaVBkGuYF2l26kU/e7TywXl/PmJWz/FiytJStQ3Qsi7RwghecrISSEbmDDqm6R1M9djZBVnl874tlSm14ZcSOXmBVrDzEBoXA8si8hv/kgCYmsmfZpAuPKuXqH0IvcK3bw4zZY9hplmb17UGcHLaeQ65X4+wG9VYwtyHHzCliLYqeOrSqBCntihLxE9JoCOE5JJK05BCt8clWxgxLpp8uLEogZ+KU7W8mS7ZwoyAjwA2cR5sZJoew4xWM1zmC1s5UnKKVqIsqbGdcqC/0LZdU0RZoixLMOCGRtm3l6CKsqTlVsuBbrCF8a0ztmErogRUZhAGOLSu6DqHNVGWSEgkweBv9oEHmNFxY/NLrIuyRDItCQZ/s4usYfzGhYsvcyZK4OJjd11kByPGzOWXOhVliaTB5nC7IWmgHnfw1LDfiyhLlJXIDRhOlpS5wqsoS8TfnGMIIfmkVWqQiQpRAhefsvRJ5ZIyV6gRZYnCsqs+Y71DXhPUibJEWYlc37DS24mFWlGWXHCJnA2cdl1uinpRAkPKkgClpMwVnRBlyVAi1wgvJ3m0oVOiLBlK5CqxhFnELHxfSF06KcqSoUTuWayVlLmi06IEVDVn8o31kjJXdF6UJY52DWql9i5LzfRGlMB+lb7AZeXSH+I8iHxfBJNOnGJbFZm2ZvDfasYV+/Z5faJXogQAmcISz5fhiqjr/uNz9Gr6PkSOZetzyKh303ZJ70bKA1Sn0gj09vcNouwo2vPXbeizKDe+L8AizCNa1NFbUfYlZneCje8LsElvReno7HFf9Pm39VeUMN3P+srI1VF9PuizKG2dgaOF3v6+XopSRpHePjQh8n0BtuilKHEZ5Ww2T0TzSu8yOpbOqtEK7YwfTfRqpJQVd2+Dys8wAvBIOAVYFb0RpVShf0P/p+1j3sActNqbqbzz0/ewP/wn6K2efdBZUQ6dNF5EZeeLqnROlEPPocqo6xFUlU6JcujO1gg13dSq0glRDn0sKXjvO1kV1aIcOv5awVuH3qqoFOXQG906XnqZV0WdKIdTJJzi9NSHqqgR5XDejlecnI9TFe+iHNquqEFN2xffp0MkuIyKni7hvUGWr3N0hlZ++vGWsnR94tjQ9LR7OG+66kSUQ2qw8zhtT+3iFNuhkX5/cJKytHne9xRDSVlfsXrkCV2UQ0nZRWGlRI4myiE1eLHQS+QoohxKyrCFaaVyg8u9B7SUZStRXnhJ2QOAx+PuZwd7ziNcpgvTukSukSgvvKRsDePknw0qS5Igw2WOno1L5GrtZkzD4jdJDa6gQ5BLAG/jPLgC8BrmLbXJA4Bp1SyHjKI3MEK2yT2A13IfPkBHq8BPADbi2tWi8kiprKTsZH42DYsF7Eyb6zgPGnU7k5llBTsj5n2cB78041dWV1Dr9LOzI2UaFlN50P/AvyB3MNPCzQsFAzY2Su3QojeR+FcR62KOePb3SvblBmZ0980EwNc0LLIqjRNOjpQKT46tVPNnqW3LHSPFZmMUlyn73PdOoadW9WyJ3LMjpQz9G+gQ5BrGb6yaQYjI378Fb/Sln3lTxWeL82AR58EUOvzNEYy/ebKrx08jpbLUYO19JDI1fCdfxwdmbWEaFnNwC1O2cR6Ma3y/tiTHLynL/Ugpb9xX6BDkHYBxAzHU/f/nWFoodk3APRHtlcxslYjz4Ie4Ii6iFVWYwIya+0Xk1dPTUxlP++zvuvY0Drxa8iXf2qiIkcqpv4kmG7cEVJQA2f+GaxnOM88XtIURQJuTWDPe5QAwJ3otyDYBAJInZvp2IzQ8+k/8zRsYf9PnmZYjyDO8hlkY+Ipl7QB8jPNg3EYAMvIw3Y4d7B/EGZHtvZdRrxHipoxhAvG+mKRhMS1F6YN7GL+x1cr2oKqdifUdffISsn26pM2Hxd+8hfE3l5Qrqs/sGu59iSWA3+M8YO37YFcnbV2V/YM/Gk+apPWOifNgIyGkt3AfQrpx2cl3C+CPOA8q547PISs2dizV2fnZ4j/fkc0mrDN2xN8cA/gId/6mE1HuYDIiYwuHXLJTiksPB3HOQQ4RgfxiiYs1hqOUpW1RPsD4jQnbsISx2GmziGzvLOLCsEfnT+zm/OJvRgB+h11/c3UNO2VVZUlZZHHBwB4l73310pGVL/s5WOngG+fBSvzNP2DH31xdg3vxW5i03NTmNkzJYLBDQAnRXhPYo+W7NiGicxzUit6B635kZUZng3YP2VlzJEu1iR819AZPwyIDd+HWuAa0DsQmZV/iPJiVPmWbM1i+wKSHXJ1GkIAfAvIuSCEBd9R5wwgRnUNCSBFMCKmpv7mF+PT7KqEG+0mcN9zsUn67KeKaMCt4djCLTWe9gBrsbt0CmJWhwv3q+8BHOKf0HYzfeOPhYSZke180CVJQkxdvykHKsoq/+QAz0+5j189WnktQegZgevDXKwALD3G88poimC0ZTF5r6V57SJ9+68GW4ymMUAHgB4AFzBblX67JeyffKsgPW4G74qZscbCFha0TSwnlqKcrB4baqALSsrg5hY28+JRs0wrqRSnhBnbpvtMmoE0QH4ud1svI9qygXpTgj2hrrefHPMMt+FsnnBWcNEW1KGW6YXfiUP9QSmQ0Z7+UtCoiW6gWJfgPxNoWB1vIYowdIlLtT6sVpYRFmAXIGvLbTYnI9t4f7h7UhkpRHnTnYDLXGJOsgozu7HIxtaOlSlHCQn4bih9CRSKyvcmpDhW+USdKCQGxjzZxVSxiDRnl2TsN5xoXPepEiW50ufBFAuVbJxioEqWEgNhbHNTd9KbIaJ+Qzd6yt060RZUoYafLBWXnpBak9pO5dcJ5FdE51IjS0haH3oySR7B/V6vuGmxUiPKgPR0T7+dW20Jjdw0mKkSJbne58IXK7hoMvIvSUpeLiGxPHZa6a6gIEXkXJex0uViQbWqF3V1jBAV+uFdRWgoBRWR7arHUXePW92jpe6SMyPa8dbnwhSQGmHnxEdptuW6Nb1FOiba6XAXUloRsb0q2VwvfomTGJTuf326K+NDMrRNjoq3a+BYli7WiLhe+SOC3ZzkN36JkVVR7XzH6Rnxp1ovpdcbxLUpGXlpjlwtfsLprLAg2GuNblIxuGxc/SpYQQ0ReuqCUeBUloVno3aWFgM4hbXXahIgefN9T3yMlYGKVTRz0Nbq/xcEWEZrd0y0UzDzeRSn1jnU33a8BTC81BHQOGemmqHdPdzDt+LzfU++iBPbT+BTVpp0HDII8i7zsVVo7AqYMbqylIFpd1zXJh0cwAdwJzJSygVkRZr79nS4i93QGI9Jyv/dK/mRaxFjyP4JtN/czx/fXAAAAAElFTkSuQmCC" alt="OCTA" style="width:32px;height:32px;object-fit:contain;">
+    <div class="ft-name">OCTA</div>
+  </div>
+  <div class="ft-note">Внутренний документ команды. 2026. Себестоимость: $15–20 на видео. Не передавать клиентам.</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
